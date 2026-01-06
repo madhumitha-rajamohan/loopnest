@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Enrollments</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #333;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    .no-data {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Admin Dashboard - Enrollment Data</h2>
+
+  <table id="enrollTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Course</th>
+        <th>Session</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+    
+    </tbody>
+  </table>
+
+  <p id="noData" class="no-data" style="display:none;">No enrollment data found.</p>
+
+  <script>
+    const name = localStorage.getItem("name");
+    const email = localStorage.getItem("email");
+    const gender = localStorage.getItem("gender");
+    const course = localStorage.getItem("course");
+    const session = localStorage.getItem("session");
+
+    const tableBody = document.getElementById("tableBody");
+    const noData = document.getElementById("noData");
+
+    if (name && email && gender && course && session) {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>${email}</td>
+        <td>${gender}</td>
+        <td>${course}</td>
+        <td>${session}</td>
+      `;
+      tableBody.appendChild(row);
+    } else {
+      noData.style.display = "block";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enroll Form</title>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url(https://t4.ftcdn.net/jpg/06/91/05/19/360_F_691051962_GFhQPOAXABmf7l706q89b2PFh6FnB1kI.jpg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+   
+    .form-container {
+      font-family: 'Times New Roman';
+      background: rgb(134, 133, 133);
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px black;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: black;
+    }
+
+    
+    label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: block;
+      color: black;
+      font-size: large;
+    }
+
+  
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid black;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+   
+
+    
+    #course {
+      padding: 10px;
+      width: 104%;
+      font-size: 14px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+  
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    
+    .slot-group label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .swal-ok-button{
+       padding: 10px 25px;
+       font-size: 16px;
+       text-align: center;
+       border-radius: 8px;
+    }
+  
+    button {
+      width: 30%;
+      margin-left: 35%;
+      padding: 12px;
+      background:white;
+   
+      border-radius: 6px;
+      color: black;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #494b4c;
+    }
+  </style>
+</head>
+
+<body>
+
+  
+  <div class="form-container">
+    <h2>Enroll Form</h2>
+
+
+    <form id="enrollForm">
+
+
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+            <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      
+      <label>Gender:</label>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="male" value="male" name="gender" required>
+          <label for="male">Male</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="female" value="female" name="gender">
+          <label for="female">Female</label>
+        </div>
+      </div>
+
+      <label for="course">Course Interested:</label>
+      <select id="course" required>
+        <option value="select" disabled selected>Select</option>
+        <option value="Web Development">Web Development</option>
+        <option value="Python Programming">Python Programming</option>
+        <option value="Data Science">Data Science</option>
+        <option value="Artificial Intelligence">Artificial Intelligence</option>
+        <option value="Cloud Computing">Cloud Computing</option>
+        <option value="Full Stack Development">Full Stack Development</option>
+      </select>
+
+      <label>Slot:</label>
+      <div class="slot-group">
+        <label>
+          <input type="radio" id="mrng" value="8.30am - 12.30pm" name="Session" required>
+          8.30am - 12.30pm
+        </label>
+        <label>
+          <input type="radio" id="aftn" value="2.30pm - 6.30pm" name="Session">
+          2.30pm - 6.30pm
+        </label>
+        <label>
+          <input type="radio" id="evng" value="4.30pm - 8.30pm" name="Session">
+          4.30pm - 8.30pm
+        </label>
+      </div>
+
+ 
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+  document.getElementById("enrollForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    getdata();
+
+    Swal.fire({
+      title: 'Thank you!',
+      text: 'Your feedback has been submitted successfully.',
+      icon: 'success',
+      confirmButtonText: 'Ok',
+      customClass:{
+        confirmButton:'swal-ok-button'
+      }
+    });
+
+    
+    document.getElementById("enrollForm").reset();
+  });
+
+  function getdata() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const gender = document.querySelector('input[name="gender"]:checked')?.value;
+    const course = document.getElementById("course").value;
+    const session = document.querySelector('input[name="Session"]:checked')?.value;
+
+    
+    localStorage.setItem("name", name);
+    localStorage.setItem("email", email);
+    localStorage.setItem("gender", gender);
+    localStorage.setItem("course", course);
+    localStorage.setItem("session", session);
+
+    console.log("Data stored:", name, email, gender, course, session);
+  }
+</script>
+
+
+</body>
+</html>

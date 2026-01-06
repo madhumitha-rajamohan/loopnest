@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enquiry Status</title>
+  <style>
+    body { font-family: Arial, sans-serif;
+         background: #f0f8ff; 
+         padding: 30px; 
+        }
+    .dashboard {
+      max-width: 700px; 
+      margin: auto; 
+      background: white; 
+      padding: 25px;
+      border-radius: 8px; 
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; 
+      color: #0073e6;
+     }
+
+    table {
+       width: 100%; 
+       border-collapse: collapse; 
+       margin-top: 15px; 
+      
+      }
+    th, td { 
+      
+      padding: 10px; 
+      border: 1px solid #ccc; 
+      text-align: left;
+     }
+    th {
+       background: #0073e6; 
+       color: white; 
+      }
+    .status { 
+      
+      font-weight: bold; 
+      
+      color: green; 
+    }
+    .not-found { 
+      text-align: center; 
+      color: red; 
+      font-weight: bold; 
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h2>Your Enquiry Status</h2>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const studentEmail = localStorage.getItem("email");
+    const enquiries = JSON.parse(localStorage.getItem("enquiries")) || [];
+    const studentEntry = enquiries.find(enq => enq.email === studentEmail);
+    const resultDiv = document.getElementById("result");
+
+    if (studentEntry) {
+      resultDiv.innerHTML = `
+        <table>
+          <tr><th>Name</th><td>${studentEntry.username}</td></tr>
+          <tr><th>Email</th><td>${studentEntry.email}</td></tr>
+          <tr><th>DOB</th><td>${studentEntry.dob}</td></tr>
+          <tr><th>Gender</th><td>${studentEntry.gender}</td></tr>
+          <tr><th>Qualification</th><td>${studentEntry.qualification}</td></tr>
+          <tr><th>Passed Out</th><td>${studentEntry.passedOut}</td></tr>
+          <tr><th>Mode</th><td>${studentEntry.mode}</td></tr>
+          <tr><th>Session</th><td>${studentEntry.session}</td></tr>
+          <tr><th>Address</th><td>${studentEntry.address}</td></tr>
+          <tr><th>Contact</th><td>${studentEntry.contact}</td></tr>
+          <tr><th>Query</th><td>${studentEntry.query}</td></tr>
+          <tr><th>Status</th><td class="status">${studentEntry.status}</td></tr>
+        </table>
+      `;
+    } else {
+      resultDiv.innerHTML = `
+        <div class="not-found">
+          No enquiry found for your email: <strong>${studentEmail || "N/A"}</strong><br>
+          Please submit your enquiry first.
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

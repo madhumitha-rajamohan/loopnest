@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Home</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-image: url('https://img.freepik.com/free-photo/flat-lay-workstation-with-copy-space-laptop_23-2148430879.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      background-color: gray;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome, <span id="studentName"></span>!</h1>
+  <h3>You are successfully logged in.</h3>
+  <button onclick="window.location.href='studentenqu.html'">View Enquiries</button>
+  <button onclick="logout()">Logout</button>
+
+  <script>
+    document.getElementById("studentName").textContent = localStorage.getItem("username") || "Student";
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "student.html";
+    }
+  </script>
+
+</body>
+</html>
